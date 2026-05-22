@@ -67,4 +67,11 @@ dependencies {
     implementation("androidx.camera:camera-camera2:1.5.0")
     implementation("androidx.camera:camera-lifecycle:1.5.0")
     implementation("androidx.camera:camera-view:1.5.0")
+
+    implementation("com.google.firebase:firebase-auth")
+
+    implementation("com.google.zxing:core:3.5.3")
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    implementation("org.jsoup:jsoup:1.17.2")
 }

@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-
     <!-- Kamera bor-yo‘qligidan qat’i nazar ilova o‘rnatilishi uchun -->
     <uses-feature
         android:name="android.hardware.camera"
-        android:required="false" />
-
-    <!-- Ruxsatlar -->
+        android:required="false" /> <!-- Asosiy ruxsatlar -->
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- Agar galereyadan rasm tanlash kerak bo‘lsa, Android versiyalariga mos ruxsatlar -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.READ_MEDIA_IMAGES"
+        tools:targetApi="33" />
 
     <application
         android:allowBackup="true"
@@ -21,8 +24,57 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MedAIAssistant"
         tools:targetApi="31">
+        <activity
+            android:name=".EasternMedicineActivity"
+            android:exported="false" />
+        <!-- 1. Ilova birinchi shu oynadan ochiladi -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
-        <!-- To‘liq sifatli rasm olish uchun FileProvider -->
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity> <!-- 2. Splashdan keyin rol tanlash oynasi -->
+        <activity
+            android:name=".RoleSelectActivity"
+            android:exported="false" /> <!-- 3. Login oynasi -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" /> <!-- 4. Ro‘yxatdan o‘tish oynasi -->
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false" /> <!-- 5. Oddiy foydalanuvchi asosiy oynasi -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" /> <!-- 6. Dori Scanner oynasi -->
+        <activity
+            android:name=".MedicineScannerActivity"
+            android:exported="false" /> <!-- 7. Vrach asosiy oynasi -->
+        <activity
+            android:name=".DoctorHomeActivity"
+            android:exported="false" /> <!-- 8. Vrach pasport ma’lumotlarini kiritish oynasi -->
+        <activity
+            android:name=".DoctorPassportActivity"
+            android:exported="false" /> <!-- 9. Vrach QR-kod oynasi -->
+        <activity
+            android:name=".DoctorQrActivity"
+            android:exported="false" /> <!-- 10. QR skaner qilinganda ochiladigan vrach profili -->
+        <activity
+            android:name=".DoctorPublicProfileActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="doctor_profile"
+                    android:scheme="medai" />
+            </intent-filter>
+        </activity> <!-- Kamera orqali rasm olish uchun FileProvider -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -32,25 +84,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
-
-        <!-- Dori Scanner oynasi -->
-        <activity
-            android:name=".MedicineScannerActivity"
-            android:exported="false" />
-
-        <!-- Asosiy oyna -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-        </activity>
-
     </application>
 
 </manifest>
